@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator Penjualan</title>
+    <style>
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background-color: #FFF5EE; 
+            margin: 0; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container { 
+            width: 100%; 
+            max-width: 450px; 
+            padding: 0;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(227, 38, 54, 0.15);
+        }
+        
+        .header { 
+            background: linear-gradient(135deg, #E32636, #FF4D5A); 
+            color: white; 
+            padding: 25px 20px; 
+            text-align: center; 
+            font-weight: bold;
+            font-size: 28px;
+            letter-spacing: 1px;
+        }
+        
+        .tabs { 
+            display: flex; 
+            justify-content: center; 
+            background-color: white;
+            padding: 15px 0;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        .tab { 
+            padding: 12px 35px; 
+            border: 2px solid #E32636; 
+            cursor: pointer; 
+            background: white;
+            font-size: 16px;
+            transition: all 0.3s;
+            border-radius: 10px;
+            margin: 0 5px;
+        }
+        
+        .tab.active { 
+            background: linear-gradient(135deg, #FFC0CB, #FF9EAA); 
+            color: #D00000; 
+            font-weight: bold;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(227, 38, 54, 0.2);
+        }
+        
+        .tab:hover:not(.active) {
+            background-color: #FFF5F5;
+        }
+        
+        .inputs { 
+            display: flex; 
+            gap: 15px; 
+            justify-content: space-between; 
+            margin-bottom: 30px;
+            padding: 25px 20px 0;
+            background-color: white;
+        }
+        
+        .input-box { 
+            border-radius: 15px; 
+            padding: 20px 10px; 
+            width: 30%; 
+            text-align: center; 
+            border: 2px solid #ddd;
+            transition: all 0.3s;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+        }
+        
+        .input-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+        
+        .input-box div { 
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        
+        .input-box input { 
+            width: 100%; 
+            border: none; 
+            background: transparent; 
+            text-align: center; 
+            font-size: 22px;
+            font-weight: bold;
+            color: #E32636;
+            outline: none;
+        }
+        
+        .input-box input::-webkit-inner-spin-button,
+        .input-box input::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        
+        .input-box input[type=number] {
+            -moz-appearance: textfield;
+        }
+        
+        .result-card { 
+            background: white; 
+            border-radius: 20px; 
+            padding: 25px; 
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            margin: 0 20px 30px;
+        }
+        
+        .row { 
+            display: flex; 
+            align-items: center; 
+            justify-content: space-between; 
+            margin-bottom: 20px;
+            padding: 12px 0;
+            border-bottom: 1px dashed #eee;
+        }
+        
+        .row span:first-child {
+            color: #555;
+            font-size: 17px;
+        }
+        
+        .row span:last-child {
+            font-weight: bold;
+            font-size: 18px;
+        }
+        
+        .total-row { 
+            border-top: 2px solid #E32636; 
+            padding-top: 20px; 
+            font-weight: bold; 
+            font-size: 22px;
+            color: #D00000;
+            margin-top: 10px;
+        }
+        
+        .note {
+            text-align: center;
+            padding: 15px 20px 25px;
+            color: #666;
+            font-size: 14px;
+            background-color: white;
+            border-top: 1px solid #f0f0f0;
+        }
+        
+        /* Warna berbeda untuk setiap kotak input */
+        #boxYO { background: linear-gradient(135deg, #FFE4E1, #FFD7D2); border-color: #FFB6C1; }
+        #boxOM { background: linear-gradient(135deg, #FFF8DC, #FFF3CD); border-color: #FFD700; }
+        #boxYT { background: linear-gradient(135deg, #E6E6FA, #E0E0FF); border-color: #9370DB; }
+        
+        /* Styling untuk teks harga */
+        .price-text {
+            color: #E32636;
+            font-weight: bold;
+        }
+        
+        /* Responsif untuk mobile */
+        @media (max-width: 480px) {
+            .container {
+                max-width: 100%;
+                border-radius: 15px;
+            }
+            
+            .header {
+                padding: 20px 15px;
+                font-size: 24px;
+            }
+            
+            .tab {
+                padding: 10px 25px;
+                font-size: 15px;
+            }
+            
+            .inputs {
+                gap: 10px;
+                padding: 20px 15px 0;
+            }
+            
+            .input-box {
+                padding: 15px 5px;
+            }
+            
+            .input-box div {
+                font-size: 18px;
+            }
+            
+            .input-box input {
+                font-size: 20px;
+            }
+            
+            .result-card {
+                padding: 20px;
+                margin: 0 15px 25px;
+            }
+            
+            .row span:first-child {
+                font-size: 16px;
+            }
+            
+            .row span:last-child {
+                font-size: 16px;
+            }
+            
+            .total-row {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">KALKULATOR PENJUALAN</div>
+        
+        <div class="tabs">
+            <div id="tabJawa" class="tab active" onclick="setRegion('Jawa')">✓ JAWA</div>
+            <div id="tabLuar" class="tab" onclick="setRegion('Luar Jawa')">LUAR JAWA</div>
+        </div>
+
+        <div class="inputs">
+            <div id="boxYO" class="input-box">
+                <div>YO</div>
+                <input type="number" id="valYO" value="300" min="0" oninput="hitung()">
+            </div>
+            <div id="boxOM" class="input-box">
+                <div>OM</div>
+                <input type="number" id="valOM" value="70" min="0" oninput="hitung()">
+            </div>
+            <div id="boxYT" class="input-box">
+                <div>YT</div>
+                <input type="number" id="valYT" value="30" min="0" oninput="hitung()">
+            </div>
+        </div>
+
+        <div class="result-card">
+            <div class="row">
+                <span>YO (<span id="txtYO">0</span> × <span id="prcYO" class="price-text">0</span>)</span>
+                <span id="subYO">Rp 0</span>
+            </div>
+            <div class="row">
+                <span>OM (<span id="txtOM">0</span> × <span id="prcOM" class="price-text">0</span>)</span>
+                <span id="subOM">Rp 0</span>
+            </div>
+            <div class="row">
+                <span>YT (<span id="txtYT">0</span> × <span id="prcYT" class="price-text">0</span>)</span>
+                <span id="subYT">Rp 0</span>
+            </div>
+            <div class="total-row row">
+                <span>Total Penjualan</span>
+                <span id="total">Rp 0</span>
+            </div>
+        </div>
+        
+        <div class="note">
+            Ubah jumlah YO, OM, atau YT untuk menghitung total penjualan secara otomatis
+        </div>
+    </div>
+
+    <script>
+        let region = 'Jawa';
+        const prices = {
+            'Jawa': { 
+                YO: 2040, 
+                OM: 2130, 
+                YT: 2460 
+            },
+            'Luar Jawa': { 
+                YO: 2200, 
+                OM: 2300, 
+                YT: 2600 
+            }
+        };
+
+        function setRegion(r) {
+            region = r;
+            document.getElementById('tabJawa').className = r === 'Jawa' ? 'tab active' : 'tab';
+            document.getElementById('tabLuar').className = r === 'Luar Jawa' ? 'tab active' : 'tab';
+            hitung();
+            
+            // Tambahkan efek visual saat mengganti region
+            const tabs = document.querySelectorAll('.tab');
+            tabs.forEach(tab => {
+                tab.style.transform = 'translateY(0)';
+            });
+            document.querySelector('.tab.active').style.transform = 'translateY(-3px)';
+        }
+
+        function formatRupiah(angka) {
+            return "Rp " + angka.toLocaleString('id-ID');
+        }
+
+        function hitung() {
+            const yo = parseInt(document.getElementById('valYO').value) || 0;
+            const om = parseInt(document.getElementById('valOM').value) || 0;
+            const yt = parseInt(document.getElementById('valYT').value) || 0;
+
+            const p = prices[region];
+            
+            const sYO = yo * p.YO;
+            const sOM = om * p.OM;
+            const sYT = yt * p.YT;
+
+            // Update tampilan untuk YO
+            document.getElementById('txtYO').innerText = yo.toLocaleString('id-ID');
+            document.getElementById('prcYO').innerText = p.YO.toLocaleString('id-ID');
+            document.getElementById('subYO').innerText = formatRupiah(sYO);
+
+            // Update tampilan untuk OM
+            document.getElementById('txtOM').innerText = om.toLocaleString('id-ID');
+            document.getElementById('prcOM').innerText = p.OM.toLocaleString('id-ID');
+            document.getElementById('subOM').innerText = formatRupiah(sOM);
+
+            // Update tampilan untuk YT
+            document.getElementById('txtYT').innerText = yt.toLocaleString('id-ID');
+            document.getElementById('prcYT').innerText = p.YT.toLocaleString('id-ID');
+            document.getElementById('subYT').innerText = formatRupiah(sYT);
+
+            // Update total
+            const total = sYO + sOM + sYT;
+            document.getElementById('total').innerText = formatRupiah(total);
+            
+            // Tambahkan efek visual pada kotak input yang diubah
+            const activeElement = document.activeElement;
+            if (activeElement.id === 'valYO' || activeElement.id === 'valOM' || activeElement.id === 'valYT') {
+                const boxId = 'box' + activeElement.id.replace('val', '');
+                const box = document.getElementById(boxId);
+                box.style.transform = 'scale(1.05)';
+                setTimeout(() => {
+                    box.style.transform = 'translateY(-5px)';
+                }, 150);
+            }
+        }
+
+        // Inisialisasi saat halaman dimuat
+        window.onload = function() {
+            hitung();
+            
+            // Tambahkan event listener untuk tombol keyboard
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter') {
+                    hitung();
+                }
+            });
+            
+            // Fokus ke input pertama
+            document.getElementById('valYO').focus();
+        };
+    </script>
+</body>
+</html>
